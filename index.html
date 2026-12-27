@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova — Python &amp; Flask Chatbot</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-avatar" aria-hidden="true">N</div>
+        <div>
+          <h1>Nova Chatbot</h1>
+          <span class="mode-pill" id="modeBadge">Local NLP</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Quick Prompts</h2>
+        <div class="prompt-list">
+          <button class="prompt-btn" data-prompt="What can you do?">What can you do?</button>
+          <button class="prompt-btn" data-prompt="Calculate (25 * 4) + sqrt(144)">Calculate (25 * 4) + sqrt(144)</button>
+          <button class="prompt-btn" data-prompt="What time is it?">What time is it?</button>
+          <button class="prompt-btn" data-prompt="Roll 2d6">Roll 2d6</button>
+          <button class="prompt-btn" data-prompt="How does TF-IDF matching work?">How does TF-IDF work?</button>
+          <button class="prompt-btn" data-prompt="Show API endpoints">Show API endpoints</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2>Knowledge &amp; Session</h2>
+        <div class="action-stack">
+          <button class="btn btn-secondary" id="openTeachBtn" type="button">Teach Bot &amp; KB</button>
+          <button class="btn btn-secondary" id="resetBtn" type="button">Reset Session</button>
+          <button class="btn btn-ghost" id="themeToggleBtn" type="button">Switch to Light Theme</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="stat-row">
+          <span>Knowledge Entries</span>
+          <strong id="kbCount">—</strong>
+        </div>
+        <div class="stat-row">
+          <span>Remembered Name</span>
+          <strong id="userNameBadge">Guest</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="chat-panel">
+      <header class="chat-header">
+        <div class="header-left">
+          <button class="icon-btn mobile-only" id="menuToggleBtn" type="button" aria-label="Toggle menu">&#9776;</button>
+          <div>
+            <h2>Conversation</h2>
+            <p class="subtitle">Session <code id="sessionLabel">—</code> &bull; Pure Python NLP, Skills &amp; Flask API</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-small" id="helpQuickBtn" type="button">/help</button>
+          <button class="btn btn-small" id="statsQuickBtn" type="button">/stats</button>
+        </div>
+      </header>
+
+      <section class="messages" id="messages" aria-live="polite"></section>
+
+      <footer class="composer-wrap">
+        <div class="suggestions-bar" id="suggestionsBar"></div>
+        <form class="composer" id="chatForm">
+          <textarea
+            id="messageInput"
+            rows="1"
+            placeholder="Ask a question, try math like sqrt(144) + 5, or type /help..."
+            autocomplete="off"
+          ></textarea>
+          <button class="btn btn-primary" id="sendBtn" type="submit">Send</button>
+        </form>
+        <p class="composer-hint">Press <strong>Enter</strong> to send, <strong>Shift+Enter</strong> for a new line. Try <code>/teach question =&gt; answer</code>.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="teachModal" role="dialog" aria-modal="true" aria-labelledby="teachModalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="teachModalTitle">Knowledge Base &amp; Teach Bot</h3>
+        <button class="icon-btn" id="closeTeachBtn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="teachForm" class="teach-form">
+          <label>
+            Question / Pattern
+            <input type="text" id="teachQuestion" placeholder="e.g. What is our deployment port?" required>
+          </label>
+          <label>
+            Answer
+            <textarea id="teachAnswer" rows="3" placeholder="e.g. The Flask server runs on port 5000 by default." required></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">Save Q&amp;A</button>
+        </form>
+        <div class="kb-list-section">
+          <h4>Custom Learned Entries</h4>
+          <div id="customKbList" class="kb-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

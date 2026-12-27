@@ -1,0 +1,15 @@
+[
+  "tests/test_api.py::test_chat_history_and_reset_flow",
+  "tests/test_api.py::test_index_and_health_endpoints",
+  "tests/test_api.py::test_knowledge_crud_endpoints",
+  "tests/test_cli.py::test_cli_interactive_loop_preserves_session",
+  "tests/test_cli.py::test_cli_single_shot_mode",
+  "tests/test_engine.py::test_llm_fallback_used_when_enabled",
+  "tests/test_engine.py::test_safe_eval_math_and_security_guards",
+  "tests/test_engine.py::test_session_memory_and_reset",
+  "tests/test_engine.py::test_skills_math_datetime_and_utilities",
+  "tests/test_engine.py::test_teach_command_persists_across_engine_reloads",
+  "tests/test_nlp.py::test_normalize_expands_contractions_and_strips_punctuation",
+  "tests/test_nlp.py::test_tfidf_matcher_ranks_exact_and_fuzzy_matches",
+  "tests/test_nlp.py::test_tokenize_handles_stopwords_and_stopword_only_queries"
+]
